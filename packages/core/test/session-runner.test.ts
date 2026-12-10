@@ -124,7 +124,7 @@ class LLMRequests extends Context.Service<LLMRequests, LLMRequest[]>()("test/LLM
 const testLLM = Layer.unwrap(
   Effect.sync(() => {
     const requests: LLMRequest[] = []
-    return TestLLM.testLayer({
+    return TestLLM.layer({
       fallback: [],
       transformRequest: (request) => {
         const transformed = {
@@ -2412,7 +2412,8 @@ describe("SessionRunnerLLM", () => {
       )
       yield* s.runPrompt("Third")
       expect(systemTexts(s.requests[2]!)).toEqual([enteredPlan])
-    })  })
+    })
+  })
 
   scenario("uses the selected model family prompt when the agent does not override it", function* (s) {
     s.currentModel = LanguageModel.make({
